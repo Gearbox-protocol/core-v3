@@ -191,7 +191,7 @@ contract MultiCallIntegrationTest is
         vm.expectCall(
             address(creditManager),
             abi.encodeCall(
-                ICreditManagerV3.fullCollateralCheck, (creditAccount, 3, new uint256[](0), PERCENTAGE_FACTOR, false)
+                ICreditManagerV3.fullCollateralCheck, (creditAccount, 3, new uint256[](0), PERCENTAGE_FACTOR, true)
             )
         );
 

@@ -77,7 +77,7 @@ contract CreditFacadeV3 is ICreditFacadeV3, Pausable, ACLTrait, ReentrancyGuardT
     using MarketHelper for ICreditManagerV3;
 
     /// @notice Contract version
-    uint256 public constant override version = 3_11;
+    uint256 public constant override version = 3_12;
 
     /// @notice Contract type
     bytes32 public constant override contractType = "CREDIT_FACADE";
@@ -616,7 +616,7 @@ contract CreditFacadeV3 is ICreditFacadeV3, Pausable, ACLTrait, ReentrancyGuardT
                         _revertIfNoPermission(flags, INCREASE_DEBT_PERMISSION); // U:[FA-21]
                         uint256 amount = abi.decode(mcall.callData[4:], (uint256)); // U:[FA-27]
                         _manageDebt(creditAccount, amount, enabledTokensMask, ManageDebtAction.INCREASE_DEBT); // U:[FA-27]
-                        flags |= REVERT_ON_FORBIDDEN_TOKENS_FLAG; // U:[FA-45]
+                        flags |= REVERT_ON_FORBIDDEN_TOKENS_FLAG | USE_SAFE_PRICES_FLAG; // U:[FA-27,45]
                     }
                     // decreaseDebt
                     else if (method == ICreditFacadeV3Multicall.decreaseDebt.selector) {
